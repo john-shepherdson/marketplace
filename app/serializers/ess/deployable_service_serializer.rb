@@ -34,6 +34,6 @@ class Ess::DeployableServiceSerializer < ApplicationSerializer
   end
 
   def node
-    object.node
+    object.node&.delete_prefix("node-")&.titleize
   end
 end
