@@ -16,7 +16,7 @@ RSpec.describe Ess::DeployableServiceSerializer, backend: true do
     expect(serialized[:tagline]).to eq(deployable_service.tagline)
     expect(serialized[:description]).to eq(deployable_service.description)
     expect(serialized[:url]).to eq(deployable_service.url)
-    expect(serialized[:node]).to eq(deployable_service.node)
+    expect(serialized[:node]).to eq(deployable_service.node&.delete_prefix("node-")&.titleize)
     expect(serialized[:version]).to eq(deployable_service.version)
     expect(serialized[:software_license]).to eq(deployable_service.software_license)
     expect(serialized[:creators]).to eq(deployable_service.creators)
